@@ -1,0 +1,71 @@
+/* src/styles/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: #0A0A0A;
+    color: #E8E8E8;
+  }
+
+  input, textarea, select {
+    @apply bg-brand-card border border-brand-border rounded-xl px-4 py-3
+           text-brand-text placeholder-brand-muted
+           focus:outline-none focus:border-brand-gold/60 focus:ring-1 focus:ring-brand-gold/30
+           transition-colors duration-200;
+  }
+}
+
+@layer components {
+  /* Gold gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, #C9A84C 0%, #E8C96A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-gradient-to-r from-brand-gold to-brand-gold-light
+           text-brand-black font-semibold
+           px-6 py-3 rounded-xl
+           hover:opacity-90 active:scale-[0.98]
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           border border-brand-border text-brand-text
+           px-6 py-3 rounded-xl
+           hover:border-brand-gold/50 hover:text-brand-gold
+           transition-all duration-200;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-brand-card border border-brand-border rounded-2xl p-6;
+  }
+
+  /* Safe area insets for iOS PWA */
+  .safe-top    { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111111; }
+::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #C9A84C; }
